@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Madhu ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 350px;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+#message {
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-600px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Madhu, Will You Be My Valentine? ❤️</h1>
+
+    <button id="yesBtn" onclick="showLove()">Yes 💖</button>
+    <button id="noBtn">No 😝</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+
+// No button escape
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Cute typing message
+function showLove() {
+
+    const text = `
+    Madhu 🥺❤️
+
+    You make my world softer and happier 🌸  
+    Your smile is my daily sunshine ☀️  
+
+    I Rana, promise to always care,  
+    always support, and always love you 💕  
+
+    You are my cutest happiness  
+    and my forever Valentine 😘  
+
+    — Your Rana ❤️
+    `;
+
+    let i = 0;
+    const speed = 40;
+    const messageBox = document.getElementById("message");
+    messageBox.innerHTML = "";
+
+    function typeWriter() {
+        if (i < text.length) {
+            messageBox.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    typeWriter();
+    createHearts();
+}
+
+// Floating hearts
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
